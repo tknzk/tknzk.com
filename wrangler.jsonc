@@ -3,6 +3,7 @@
   "name": "tknzk-com",
   "account_id": "46c44661c055a862c7cb9fb3d88b3250",
   "compatibility_date": "2026-09-01",
+  "preview_urls": true,
   "assets": {
     "directory": "./public",
     "not_found_handling": "404-page",
