@@ -10,6 +10,7 @@
     "html_handling": "auto-trailing-slash"
   },
   "routes": [
+    { "pattern": "tknzk.com", "custom_domain": true },
     { "pattern": "www.tknzk.com", "custom_domain": true }
   ]
 }
