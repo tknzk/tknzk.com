@@ -1,58 +1,29 @@
 tknzk.com
 =========
 
-[![CircleCI](https://circleci.com/gh/tknzk/tknzk.com.svg?style=svg)](https://circleci.com/gh/tknzk/tknzk.com)
-
 Takumi Kanzaki の個人ウェブサイトです。
 
-## 技術スタック
+## 構成
 
-- Ruby 3.2
-- Sinatra
-- Haml
-- Puma
-- Google App Engine
-
-## セットアップ
-
-```bash
-bundle install
-```
+- 静的ファイル（`public/`）を Cloudflare Workers Static Assets で配信します。ビルド工程はありません。
+- ページ本体は `public/index.html`、存在しないパスは `public/404.html` を 404 で返します。
+- レスポンスヘッダは `public/_headers` で設定します。
+- `https://tknzk.com/` から `https://www.tknzk.com/` へのリダイレクトは Cloudflare のゾーン側の設定です。
 
 ## ローカル起動
 
-### 開発モード（ホットリロード）
-
 ```bash
-bundle exec rerun -- rackup config.ru
+npm install
+npm run dev
 ```
 
-ファイル変更時に自動でリスタートします。
-
-### 通常起動
-
-```bash
-bundle exec rackup config.ru
-```
-
-デフォルトで http://localhost:9292 で起動します。
-
-### Pumaで直接起動
-
-```bash
-bundle exec puma config.ru
-```
-
-## コード品質
-
-```bash
-bundle exec rubocop
-```
+http://localhost:8787 で起動します。
 
 ## デプロイ
 
-Google App Engine にデプロイします。
+Cloudflare の Workers Builds が GitHub リポジトリと連携しています。
 
-```bash
-gcloud app deploy
-```
+- `main` への push で `npx wrangler deploy` が走り、`www.tknzk.com` に反映されます。
+- それ以外のブランチへの push では `npx wrangler versions upload` が走り、プレビュー URL が発行されます。本番には反映されません。
+
+Worker 名とドメインは `wrangler.jsonc` にあります。
